@@ -1,0 +1,3 @@
+# cache-keeper's core has no third-party dependencies (stdlib only).
+# requests is optional, only for the live Groq demo in examples/.
+requests>=2.31

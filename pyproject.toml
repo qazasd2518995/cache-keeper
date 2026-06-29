@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cache-keeper"
+version = "0.1.0"
+description = "Keep your LLM prompt prefix byte-stable and cacheable: a prompt compiler, a stability linter for CI, and a savings estimator"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Justin" }]
+keywords = ["prompt-caching", "llm", "inference-cost", "ci-linter", "prompt-engineering", "groq", "ai"]
+dependencies = []
+
+[project.optional-dependencies]
+demo = ["requests>=2.31"]
+
+[project.scripts]
+cachelint = "cachekeeper.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cachekeeper*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

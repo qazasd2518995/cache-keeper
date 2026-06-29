@@ -1,0 +1,13 @@
+{
+  "system": "You are a coding agent. Follow the user's instructions precisely and use the available tools.",
+  "tools": [
+    {"name": "read_file", "description": "read a file", "params": {"path": "the file path"}},
+    {"name": "write_file", "description": "write a file", "params": {"path": "path", "content": "text"}},
+    {"name": "run_tests", "description": "run the test suite", "params": {}}
+  ],
+  "few_shot": [
+    {"role": "user", "content": "fix the failing test in math.py"},
+    {"role": "assistant", "content": "I'll read math.py first, then run the tests."}
+  ],
+  "query": "add a docstring to the parse() function"
+}

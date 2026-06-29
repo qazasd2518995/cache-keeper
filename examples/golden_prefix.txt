@@ -1,0 +1,6 @@
+<system>You are a coding agent. Follow the user's instructions precisely and use the available tools.
+
+TOOLS:
+[{"description":"read a file","name":"read_file","params":{"path":"the file path"}},{"description":"write a file","name":"write_file","params":{"content":"text","path":"path"}},{"description":"run the test suite","name":"run_tests","params":{}}]</system>
+<user>fix the failing test in math.py</user>
+<assistant>I'll read math.py first, then run the tests.</assistant>

@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest
+      - name: Run tests
+        run: pytest -q
+
+  # Demonstrates cachelint as a CI gate: compile the agent spec to a prefix and
+  # fail if it diverges from the committed golden prefix (i.e. someone changed
+  # the cacheable prefix and would silently reduce cache hits).
+  prefix-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Compile current prefix
+        run: cachelint compile examples/agent_spec.json --out /tmp/current_prefix.txt
+      - name: Gate on prefix stability vs golden
+        run: cachelint lint examples/golden_prefix.txt /tmp/current_prefix.txt --min-ratio 1.0
